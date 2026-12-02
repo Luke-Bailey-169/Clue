@@ -50,7 +50,7 @@ public class GameSetupTests {
 
 		assertTrue(players.containsKey("Potionseller"));
 		assertFalse(players.get("Potionseller").isHuman());
-		assertTrue(players.get("Potionseller").getColor().equals(Color.blue));
+		assertTrue(players.get("Potionseller").getColor().equals(Color.orange));
 		assertEquals(players.get("Potionseller").getRow(), 9);
 		assertEquals(players.get("Potionseller").getCol(), 12);
 
