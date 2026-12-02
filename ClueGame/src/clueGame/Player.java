@@ -1,5 +1,6 @@
 package clueGame;
 
+import java.awt.Color;
 import java.util.ArrayList;
 
 /**
@@ -10,14 +11,14 @@ import java.util.ArrayList;
  */
 public abstract class Player {
 	protected String name;
-	protected String color;
+	protected Color color;
 	protected int row;
 	protected int col;
 
 	private ArrayList<Card> hand;
 	protected ArrayList<Card> seenCards;
 
-	public Player(String name, String color, int row, int col) {
+	public Player(String name, Color color, int row, int col) {
 		this.name = name;
 		this.color = color;
 		this.row = row;
@@ -75,7 +76,7 @@ public abstract class Player {
 	public abstract boolean isHuman();
 
 	public String getName() { return name; }
-	public String getColor() { return color; }
+	public Color getColor() { return color; }
 	public int getRow() { return row; }
 	public int getCol() { return col; }
 

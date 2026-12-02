@@ -88,7 +88,7 @@ public class GameSolutionTest {
     @Test
     public void testDisproveSuggestionOneMatchingCard() {
         // Create a player with a known hand
-        HumanPlayer player = new HumanPlayer("", "", 0, 0);
+        HumanPlayer player = new HumanPlayer("", null, 0, 0);
 
         Card matching = new Card("room", CardType.ROOM);
         player.updateHand(matching);
@@ -116,7 +116,7 @@ public class GameSolutionTest {
     @Test
     public void testDisproveSuggestionMultipleMatchingCards() {
         // Create a player with a known hand
-        HumanPlayer player = new HumanPlayer("", "", 0, 0);
+        HumanPlayer player = new HumanPlayer("", null, 0, 0);
 
         player.updateHand(new Card("room", CardType.ROOM));
         Card matching1 = new Card("person", CardType.PERSON);
@@ -146,7 +146,7 @@ public class GameSolutionTest {
     @Test
     public void testDisproveSuggestionNoMatchingCards() {
         // Create a player with a known hand
-        HumanPlayer player = new HumanPlayer("", "", 0, 0);
+        HumanPlayer player = new HumanPlayer("", null, 0, 0);
 
         player.updateHand(new Card("room", CardType.ROOM));
         player.updateHand(new Card("person", CardType.PERSON));

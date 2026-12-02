@@ -1,5 +1,6 @@
 package clueGame;
 
+import java.awt.Color;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
@@ -119,13 +120,23 @@ public class Board {
 
 					} else if (line[0].equals("Person") && line.length == 6) {
 						// make a player
+						Color color;
+						// Set the color variable
+						color = switch (line[5]) {
+							case "Red" -> Color.red;
+							case "Orange" -> Color.orange;
+							case "Cyan" -> Color.cyan;
+							case "Green" -> Color.green;
+							case "Yellow" -> Color.yellow;
+							default -> Color.magenta;
+						};
 						Player player;
 						if (line[1].equals("Human")) {
 							// make a human player
-							player = new HumanPlayer(line[2], line[5], Integer.parseInt(line[3]), Integer.parseInt(line[4]));
+							player = new HumanPlayer(line[2], color, Integer.parseInt(line[3]), Integer.parseInt(line[4]));
 						} else {
 							// make a computer player
-							player = new ComputerPlayer(line[2], line[5], Integer.parseInt(line[3]), Integer.parseInt(line[4]));
+							player = new ComputerPlayer(line[2], color, Integer.parseInt(line[3]), Integer.parseInt(line[4]));
 						}
 						players.put(line[2], player);
 

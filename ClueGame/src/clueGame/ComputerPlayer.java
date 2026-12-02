@@ -1,5 +1,6 @@
 package clueGame;
 
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Map;
@@ -15,7 +16,7 @@ public class ComputerPlayer extends Player {
 	private static Board board;
 	private static Map<String, Card> deck;
 
-	public ComputerPlayer(String name, String color, int row, int col) {
+	public ComputerPlayer(String name, Color color, int row, int col) {
 		super(name, color, row, col);
 		board = Board.getInstance();
 		deck = board.getDeck();

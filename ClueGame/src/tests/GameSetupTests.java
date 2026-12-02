@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
+import java.awt.Color;
 import java.util.HashSet;
 
 import clueGame.Board;
@@ -43,25 +44,25 @@ public class GameSetupTests {
 		// check if each player's name, color, location, and type (human/computer) is loaded correct
 		assertTrue(players.containsKey("Crazy Dave"));
 		assertTrue(players.get("Crazy Dave").isHuman());
-		assertTrue(players.get("Crazy Dave").getColor().equals("Red"));
+		assertTrue(players.get("Crazy Dave").getColor().equals(Color.red));
 		assertEquals(players.get("Crazy Dave").getRow(), 14);
 		assertEquals(players.get("Crazy Dave").getCol(), 21);
 
 		assertTrue(players.containsKey("Potionseller"));
-		assertTrue(players.get("Potionseller").isHuman());
-		assertTrue(players.get("Potionseller").getColor().equals("Blue"));
+		assertFalse(players.get("Potionseller").isHuman());
+		assertTrue(players.get("Potionseller").getColor().equals(Color.blue));
 		assertEquals(players.get("Potionseller").getRow(), 9);
 		assertEquals(players.get("Potionseller").getCol(), 12);
 
 		assertTrue(players.containsKey("Not so Crazy Dave"));
 		assertFalse(players.get("Not so Crazy Dave").isHuman());
-		assertTrue(players.get("Not so Crazy Dave").getColor().equals("Green"));
+		assertTrue(players.get("Not so Crazy Dave").getColor().equals(Color.green));
 		assertEquals(players.get("Not so Crazy Dave").getRow(), 15);
 		assertEquals(players.get("Not so Crazy Dave").getCol(), 2);
 
 		assertTrue(players.containsKey("Traveler"));
 		assertFalse(players.get("Traveler").isHuman());
-		assertTrue(players.get("Traveler").getColor().equals("Yellow"));
+		assertTrue(players.get("Traveler").getColor().equals(Color.yellow));
 		assertEquals(players.get("Traveler").getRow(), 22);
 		assertEquals(players.get("Traveler").getCol(), 8);
 	}

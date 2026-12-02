@@ -39,7 +39,7 @@ public class ComputerAITest {
 	@Test
 	public void testSuggestUnseenWeapon() {
 		// Make new computer player for testing
-		ComputerPlayer compPlayer = new ComputerPlayer("test", "green", 8, 2);
+		ComputerPlayer compPlayer = new ComputerPlayer("test", null, 8, 2);
 		
 		// Add all but one weapon to seen
 		compPlayer.updateSeen(deck.get("Big stick"));
@@ -57,7 +57,7 @@ public class ComputerAITest {
 	@Test
 	public void testSuggestUnseenPerson() {
 		// Make new computer player for testing
-		ComputerPlayer compPlayer = new ComputerPlayer("test", "green", 8, 2);
+		ComputerPlayer compPlayer = new ComputerPlayer("test", null, 8, 2);
 
 		// Add all but one person to seen
 		compPlayer.updateSeen(deck.get("Not so Crazy Dave"));
@@ -75,7 +75,7 @@ public class ComputerAITest {
 	@Test
 	public void testSuggestUnseenWeapons() {
 		// Make new computer player for testing
-		ComputerPlayer compPlayer = new ComputerPlayer("test", "green", 8, 2);
+		ComputerPlayer compPlayer = new ComputerPlayer("test", null, 8, 2);
 
 		// Add weapons to seen
 		compPlayer.updateSeen(deck.get("Big stick"));
@@ -93,7 +93,7 @@ public class ComputerAITest {
 	@Test
 	public void testSuggestUnseenPeople() {
 		// Make new computer player for testing
-		ComputerPlayer compPlayer = new ComputerPlayer("test", "green", 8, 2);
+		ComputerPlayer compPlayer = new ComputerPlayer("test", null, 8, 2);
 
 		// Add people to seen
 		compPlayer.updateSeen(deck.get("Crazy Dave"));
@@ -112,7 +112,7 @@ public class ComputerAITest {
 	@Test
 	public void testSuggestRoom() {
 		// Make new player in the treehouse
-		ComputerPlayer compPlayer = new ComputerPlayer("test", "green", 14, 16);
+		ComputerPlayer compPlayer = new ComputerPlayer("test", null, 14, 16);
 		
 		// Make an accusation with the treehouse, should pass
 		Solution suggestion = compPlayer.createSuggestion(board.getRoom('T'));
@@ -129,7 +129,7 @@ public class ComputerAITest {
 	@Test
 	public void testForcedEntry1() {
 		// Make new player close to the Flower Garden
-		ComputerPlayer compPlayer = new ComputerPlayer("test", "green", 9, 9);
+		ComputerPlayer compPlayer = new ComputerPlayer("test", null, 9, 9);
 		
 		// Loop to make sure player always targets in the room
 		for (int i = 0; i < 100; i++) { 
@@ -146,7 +146,7 @@ public class ComputerAITest {
 	@Test
 	public void testForcedEntry2() {
 		// Make new player close to treehouse and forest
-		ComputerPlayer compPlayer = new ComputerPlayer("test", "green", 9, 16);
+		ComputerPlayer compPlayer = new ComputerPlayer("test", null, 9, 16);
 		
 		// Add forest to seen
 		compPlayer.updateSeen(deck.get("Forest"));
@@ -166,7 +166,7 @@ public class ComputerAITest {
 	@Test
 	public void testRandomMovement() {
 		// New player
-		ComputerPlayer compPlayer = new ComputerPlayer("test", "green", 14, 21);
+		ComputerPlayer compPlayer = new ComputerPlayer("test", null, 14, 21);
 		
 		// Set booleans to false, will be set to true when the cell is a target
 		boolean up = false;
@@ -195,7 +195,7 @@ public class ComputerAITest {
 	@Test
 	public void testRandomMovementRoom() {
 		// New player
-		ComputerPlayer compPlayer = new ComputerPlayer("test", "green", 16, 4);
+		ComputerPlayer compPlayer = new ComputerPlayer("test", null, 16, 4);
 		
 		compPlayer.updateSeen(deck.get("Fountain"));
 		
