@@ -62,6 +62,8 @@ public class ClueGame extends JFrame {
 
 
 		p1.setLayout(new GridBagLayout());
+		
+		// board panel
 		c.ipadx = 1000;
 		c.ipady = 1125;
 		c.gridx = 0;
@@ -69,6 +71,7 @@ public class ClueGame extends JFrame {
 		c.weightx = 1;
 		p1.add(boardPanel, c);
 
+		// cards panel
 		c.ipadx = 360;
 		c.ipady = 750;
 		c.gridx = 1;
@@ -76,7 +79,7 @@ public class ClueGame extends JFrame {
 		c.weightx = 0;
 		p1.add(cardsPanel, c);
 
-
+		// control panel
 		p2.setLayout(new GridBagLayout());
 		c.ipadx = 1050;
 		c.ipady = 100;
