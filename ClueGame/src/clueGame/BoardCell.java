@@ -2,6 +2,9 @@ package clueGame;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Graphics;
 
 /**
  * @author Ryan Steinglass
@@ -57,6 +60,47 @@ public class BoardCell {
 	 */
 	public void addAdj(BoardCell adj) {
 		adjList.add(adj);
+	}
+
+	/**
+	 * Makes the BoardCell draw itself
+	 * 
+	 * @param g The graphics objects to draw itself with
+	 */
+	public void draw(Graphics g, int x, int y, int width, int height) {
+		// draw the cell
+		switch (initial) {
+			case ('W') -> g.setColor(new Color(254, 254, 3));	// Walkway - #FEFE03
+			case ('X') -> g.setColor(new Color(0, 0, 0));		// Unused - #000000
+			default -> {
+				// if im the room center, draw the room name
+				if (roomCenter) {
+					g.setColor(new Color(6, 6, 219));	// room name - #0606DB
+					String roomName = Board.getInstance().getRoom(initial).getName();
+					g.setFont(new Font("font", 1, 30));
+					;
+					g.drawString(roomName, (x + (width / 2)) - (g.getFontMetrics().stringWidth(roomName) / 2), y);
+				}
+
+				return;
+			}
+		}
+		g.fillRect(x, y, width, height);
+
+		// draw the outline
+		g.setColor(Color.BLACK);
+		g.drawRect(x, y, width, height);
+
+		// draw doors
+		int doorThickness = width / 10;
+		g.setColor(new Color(6, 6, 219));	// Door - #0606DB
+		switch (doorDirection) {
+			case DoorDirection.UP -> g.fillRect(x, y - doorThickness, width, doorThickness);
+			case DoorDirection.DOWN -> g.fillRect(x, y + height, width, doorThickness);
+			case DoorDirection.LEFT -> g.fillRect(x - doorThickness, y, doorThickness, height);
+			case DoorDirection.RIGHT -> g.fillRect(x + width, y, doorThickness, height);
+			default -> {}
+		}
 	}
 
 

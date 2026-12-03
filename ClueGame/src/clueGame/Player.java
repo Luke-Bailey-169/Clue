@@ -2,6 +2,7 @@ package clueGame;
 
 import java.awt.Color;
 import java.util.ArrayList;
+import java.awt.Graphics;
 
 /**
  * @author Ryan Steinglass
@@ -69,6 +70,16 @@ public abstract class Player {
 		Solution solution = createSuggestion(room);
 		
 		board.handleSuggestion(this, solution);
+	}
+
+	public void draw(Graphics g, int width, int height) {
+		int x = (width + 1) * col;
+		int y = (height + 1) * row;
+
+		g.setColor(color);
+		g.fillOval(x, y, width, height);
+		g.setColor(Color.BLACK);
+		g.drawOval(x, y, width, height);
 	}
 	
 	public abstract Solution createSuggestion(Room room);

@@ -16,7 +16,7 @@ Person, Human, Crazy Dave, 14, 21, Red
 Person, Computer, Potionseller, 9, 12, Orange
 Person, Computer, Meganium, 21, 16, Cyan
 Person, Computer, Not so Crazy Dave, 15, 2, Green
-Person, Computer, Traveler, 22, 8, Yellow
+Person, Computer, Traveler, 22, 8, White
 Person, Computer, Meowscarada, 5, 17, Magenta
 // weapons
 Weapon, Potion of owie

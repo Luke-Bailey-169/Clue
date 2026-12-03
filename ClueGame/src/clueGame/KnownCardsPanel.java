@@ -19,7 +19,6 @@ import javax.swing.JLabel;
  * CardsPanel
  */
 public class KnownCardsPanel extends JPanel {
-
 	private JLabel handLabelPeople = new JLabel("In Hand:");
 	private JLabel seenLabelPeople = new JLabel("Seen:");
 	private JLabel handLabelRooms = new JLabel("In Hand:");
@@ -43,13 +42,7 @@ public class KnownCardsPanel extends JPanel {
 	private static Board board;
 	private static Map<String, Player> players;
 
-	public KnownCardsPanel() {
-		// Get the board instance and initialize so there are players and hands
-		board = Board.getInstance();
-
-		board.setConfigFiles("ClueLayout.csv", "ClueSetup.txt");
-		board.initialize();
-
+	public KnownCardsPanel(Board board) {
 		// Get the human player 
 		players = board.getPlayers();
 		for (Player testPlayer : players.values()) {
@@ -187,7 +180,13 @@ public class KnownCardsPanel extends JPanel {
 	}
 
 	public static void main(String[] args) {
-		KnownCardsPanel panel = new KnownCardsPanel(); // create panel
+        // Get the board instance and initialize so there are players and hands
+		board = Board.getInstance();
+
+		board.setConfigFiles("ClueLayout.csv", "ClueSetup.txt");
+		board.initialize();
+
+		KnownCardsPanel panel = new KnownCardsPanel(board); // create panel
 		JFrame frame = new JFrame(); // create frame
 		frame.setContentPane(panel);
 		frame.setSize(250, 800);

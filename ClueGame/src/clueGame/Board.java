@@ -127,7 +127,7 @@ public class Board {
 							case "Orange" -> Color.orange;
 							case "Cyan" -> Color.cyan;
 							case "Green" -> Color.green;
-							case "Yellow" -> Color.yellow;
+							case "White" -> Color.white;
 							default -> Color.magenta;
 						};
 						Player player;
