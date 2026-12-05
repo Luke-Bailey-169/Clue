@@ -77,7 +77,7 @@ public class BoardCell {
 				if (roomCenter) {
 					g.setColor(new Color(6, 6, 219));	// room name - #0606DB
 					String roomName = Board.getInstance().getRoom(initial).getName();
-					g.setFont(new Font("font", 1, 30));
+					g.setFont(new Font("font", 1, 20));
 					;
 					g.drawString(roomName, (x + (width / 2)) - (g.getFontMetrics().stringWidth(roomName) / 2), y);
 				}

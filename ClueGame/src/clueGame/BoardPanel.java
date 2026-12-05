@@ -25,15 +25,17 @@ public class BoardPanel extends JPanel {
         super.paintComponent(g);
 
         // get the size of the panel
-        int width = getWidth();
-        int height = getHeight();
-
-        g.setColor(new Color(192, 192, 192));  // #C0C0C0
-        g.fillRect(0, 0, width, height);
+        int width = getWidth() - 50;
+        int height = getHeight() - 50;
 
         // get the dimentions of a grid square based on the panel's size, and the dimentions of the board
         int gridCellWidth = width / board.getNumColumns();
         int gridCellHeight = height / board.getNumRows();
+        
+        g.setColor(new Color(192, 192, 192));  // #C0C0C0
+        g.fillRect(0, 0, board.getNumRows() * (gridCellWidth + 1), height + 15);
+        g.setColor(Color.black);
+        g.drawRect(0, 0, board.getNumRows() * (gridCellWidth + 1), height + 15);
 
         // make each BoardCell draw itself
         for (int row = 0; row < board.getNumRows(); row++) {

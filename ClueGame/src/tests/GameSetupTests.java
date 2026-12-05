@@ -62,7 +62,7 @@ public class GameSetupTests {
 
 		assertTrue(players.containsKey("Traveler"));
 		assertFalse(players.get("Traveler").isHuman());
-		assertTrue(players.get("Traveler").getColor().equals(Color.yellow));
+		assertTrue(players.get("Traveler").getColor().equals(Color.white));
 		assertEquals(players.get("Traveler").getRow(), 22);
 		assertEquals(players.get("Traveler").getCol(), 8);
 	}

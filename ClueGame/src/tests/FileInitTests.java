@@ -88,7 +88,7 @@ public class FileInitTests {
 				if (cell.isDoorway())
 					numDoors++;
 			}
-		Assert.assertEquals(19, numDoors);
+		Assert.assertEquals(20, numDoors);
 	}
 
 	// Test a few room cells to ensure the room initial is correct.

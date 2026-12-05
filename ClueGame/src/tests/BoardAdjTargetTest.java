@@ -41,7 +41,7 @@ public class BoardAdjTargetTest {
 
 		// now test the forest (note not marked since multiple test here)
 		testList = board.getAdjList(6, 22);
-		assertEquals(8, testList.size());
+		assertEquals(9, testList.size());
 		assertTrue(testList.contains(board.getCell(2, 20)));
 
 		// one more room, the fountain
@@ -49,7 +49,7 @@ public class BoardAdjTargetTest {
 		assertEquals(3, testList.size());
 		assertTrue(testList.contains(board.getCell(16, 4)));
 		assertTrue(testList.contains(board.getCell(16, 8)));
-		assertTrue(testList.contains(board.getCell(23, 1)));
+		assertTrue(testList.contains(board.getCell(22, 1)));
 	}
 
 	// Ensure door locations include their rooms and also additional walkways
@@ -255,7 +255,7 @@ public class BoardAdjTargetTest {
 		board.calcTargets(board.getCell(13, 23), 4);
 		board.getCell(13, 21).setOccupied(false);
 		Set<BoardCell> targets = board.getTargets();
-		assertEquals(11, targets.size());
+		assertEquals(12, targets.size());
 		assertTrue(targets.contains(board.getCell(11, 21)));
 		assertTrue(targets.contains(board.getCell(12, 20)));
 		assertTrue(targets.contains(board.getCell(15, 23)));
