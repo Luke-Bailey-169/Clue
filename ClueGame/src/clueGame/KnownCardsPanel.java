@@ -96,6 +96,7 @@ public class KnownCardsPanel extends JPanel {
 
 	private void startField(JPanel panel) { // Method used in constructor to start every category with a "None" text field
 		JTextField textField = new JTextField();
+		textField.setEditable(false);
 		textField.setText("None");
 		panel.add(textField);
 	}
@@ -105,6 +106,7 @@ public class KnownCardsPanel extends JPanel {
 		for (Card card : player.getHand()) {
 			if (card.getCardType() == type) {
 				JTextField textField = new JTextField();
+				textField.setEditable(false);
 				textField.setBackground(player.getColor());
 				textField.setText(card.getCardName());
 				panel.add(textField);
@@ -115,6 +117,7 @@ public class KnownCardsPanel extends JPanel {
 		
 		if (!added) {
 			JTextField textField = new JTextField();
+			textField.setEditable(false);
 			textField.setText("None");
 			panel.add(textField);
 		}
@@ -138,6 +141,7 @@ public class KnownCardsPanel extends JPanel {
 				}
 
 				JTextField textField = new JTextField();
+				textField.setEditable(false);
 				textField.setBackground(color);
 				textField.setText(card.getCardName());
 				panel.add(textField);
@@ -148,6 +152,7 @@ public class KnownCardsPanel extends JPanel {
 		
 		if (!added) {
 			JTextField textField = new JTextField();
+			textField.setEditable(false);
 			textField.setText("None");
 			panel.add(textField);
 		}
