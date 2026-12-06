@@ -32,7 +32,7 @@ public class ClueGame extends JFrame {
 		board.initialize();
 
 		ClueGame frame = new ClueGame(board);
-		frame.setSize(750, 1300);
+		frame.setSize(750, 800);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setTitle("Clue Game");
 		
