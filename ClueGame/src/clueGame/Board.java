@@ -31,8 +31,13 @@ public class Board {
 	// map of player names and players
 	private Map<String, Player> players;
 
+	private Player humanPlayer;
+
 	private Solution theAnswer;
 	private Map<String, Card> deck;
+	
+	private Player currentPlayer;
+	private Player[] pArray;
 
 	/*
 	 * variable and methods used for singleton pattern
@@ -134,6 +139,8 @@ public class Board {
 						if (line[1].equals("Human")) {
 							// make a human player
 							player = new HumanPlayer(line[2], color, Integer.parseInt(line[3]), Integer.parseInt(line[4]));
+							humanPlayer = player;
+							currentPlayer = humanPlayer;
 						} else {
 							// make a computer player
 							player = new ComputerPlayer(line[2], color, Integer.parseInt(line[3]), Integer.parseInt(line[4]));
@@ -155,6 +162,13 @@ public class Board {
 					}
 				}
 			}
+
+			pArray = new Player[players.size()];
+			int i = 0;
+			for (String p : players.keySet()) {
+				pArray[i++] = players.get(p);
+			}
+
 		} catch (FileNotFoundException e) {
 			throw e;
 		}
@@ -476,6 +490,8 @@ public class Board {
 				Card disputeCard = players.get(p).disproveSuggestion(suggestion);
 
 				if (disputeCard != null) {
+					suggestingPlayer.updateSeen(disputeCard);
+
 					return disputeCard;
 				}
 			}
@@ -503,6 +519,23 @@ public class Board {
 	 */
 	public int getNumColumns() {
 		return numColumns;
+	}
+
+	public Player getHumanPlayer() {
+		return humanPlayer;
+	}
+
+	public Player getCurrentPlayer() {
+		return currentPlayer;
+	}
+
+	public void nextPlayer() {
+		for (int i = 0; i < players.size(); i++) {
+			if (currentPlayer.getName().equals(pArray[i].getName())) {
+				currentPlayer = pArray[(i + 1) % players.size()];
+				break;
+			}
+		}
 	}
 
 	/**

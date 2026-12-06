@@ -11,6 +11,8 @@ import java.awt.Graphics;
  * Player
  */
 public abstract class Player {
+	public boolean finished = true;
+
 	protected String name;
 	protected Color color;
 	protected int row;
@@ -80,6 +82,11 @@ public abstract class Player {
 		g.fillOval(x, y, width, height);
 		g.setColor(Color.BLACK);
 		g.drawOval(x, y, width, height);
+	}
+
+	public void move(int row, int col) {
+		this.row = row;
+		this.col = col;
 	}
 	
 	public abstract Solution createSuggestion(Room room);

@@ -19,9 +19,9 @@ public class ClueGame extends JFrame {
 	private static BoardPanel boardPanel;
 	
 	public ClueGame(Board board) {
-		controlPanel = new GameControlPanel();
 		cardsPanel = new KnownCardsPanel(board);
 		boardPanel = new BoardPanel();
+		controlPanel = new GameControlPanel();
 	}
 
     public static void main(String[] args) {
@@ -37,24 +37,12 @@ public class ClueGame extends JFrame {
 		frame.setTitle("Clue Game");
 		
 
-		JPanel p0 = new JPanel();
-		p0.setLayout(new GridLayout(2,0, 5, 5));
-
-		JPanel p1 = new JPanel();
-		p1.setLayout(new GridLayout(0,2, 5, 5));
-		p0.add(p1);
 		
-		// board panel
-		p1.add(boardPanel);
-
-		// cards panel
-		p1.add(cardsPanel);
-
-		// control panel
-		p0.add(controlPanel);
 		
 
-		frame.add(p0);
+		frame.add(boardPanel, "Center");
+		frame.add(cardsPanel, "East");
+		frame.add(controlPanel, "South");
 
 		frame.repaint();
 
@@ -62,5 +50,39 @@ public class ClueGame extends JFrame {
 
 
 		cardsPanel.updatePanels();
+
+		JOptionPane.showMessageDialog(null, "You are Crazy Dave.\nCan you find the solution\nbefore the Computer players?", "Welcome to Clue", JOptionPane.INFORMATION_MESSAGE);
+
+
+		Board b = Board.getInstance();
+
+		Player humanPlayer = b.getHumanPlayer();
+
+		// is current human player finished
+		if (!humanPlayer.finished) {
+			JOptionPane.showMessageDialog(null, "Human player is not finished", "Human player is not finished", JOptionPane.INFORMATION_MESSAGE);
+			return;
+		}
+
+		// update current player
+		Player currentPlayer = b.getCurrentPlayer();
+
+		// roll the dice
+		int diceRoll = (int) (Math.random() * 6) + 1;
+
+		// calc targets
+		BoardCell currentCell = b.getCell(currentPlayer.getRow(), currentPlayer.getCol());
+		b.calcTargets(currentCell, diceRoll);
+
+		// update control panel
+		controlPanel.setCurrentTurn(currentPlayer.getName());
+		controlPanel.setRollResult(diceRoll);
+
+		Timer timer = new Timer(50, new ActionListener() {
+            @Override public void actionPerformed(ActionEvent e) {
+                frame.revalidate();
+				frame.repaint();
+            }
+        }); timer.start();
     }
 }

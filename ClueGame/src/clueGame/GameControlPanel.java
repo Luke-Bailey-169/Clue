@@ -7,6 +7,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
@@ -29,8 +30,8 @@ public class GameControlPanel extends JPanel {
             private JLabel label_1_2_1 = new JLabel("Roll:");
             private JTextField rollResultField = new JTextField(7);
 
-        private JButton button_1_3 = new JButton("Make Accusation");
-        private JButton button_1_4 = new JButton(">>> NEXT! >>>");
+        private JButton accuseButton = new JButton("Make Accusation");
+        private JButton nextButton = new JButton(">>> NEXT! >>>");
 
     private JPanel panel_2 = new JPanel();
         private JPanel panel_2_1 = new JPanel();
@@ -41,6 +42,7 @@ public class GameControlPanel extends JPanel {
 
 
 	public GameControlPanel() {
+
 		// Create a layout with 2 rows
 		setLayout(new GridLayout(2, 0));
 
@@ -50,8 +52,8 @@ public class GameControlPanel extends JPanel {
 
         panel_1.add(panel_1_1);
         panel_1.add(panel_1_2);
-        panel_1.add(button_1_3);
-        panel_1.add(button_1_4);
+        panel_1.add(accuseButton);
+        panel_1.add(nextButton);
 
         panel_1_1.setLayout(new GridLayout(3, 0));
         panel_1_1.add(label_1_1_1);
@@ -74,29 +76,65 @@ public class GameControlPanel extends JPanel {
         panel_2_1.setBorder(BorderFactory.createTitledBorder(new LineBorder(Color.black, 1), "Guess"));
         panel_2_1.add(guessField);
 
-        guessField.setText("placeholder");
+        guessField.setText("None");
         guessField.setEditable(false);
 
         panel_2_2.setLayout(new GridLayout(1, 0));
         panel_2_2.setBorder(BorderFactory.createTitledBorder(new LineBorder(Color.black, 1), "Guess Result"));
         panel_2_2.add(guessResultField);
 
-        guessResultField.setText("placeholder");
+        guessResultField.setText("None");
         guessResultField.setEditable(false);
-	}
-	
-	public static void main(String[] args) {
-		GameControlPanel panel = new GameControlPanel();  // create the panel
-		JFrame frame = new JFrame();  // create the frame 
-		frame.setContentPane(panel); // put the panel in the frame
-		frame.setSize(750, 180);  // size the frame
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // allow it to close
-		frame.setVisible(true); // make it visible
 
-        panel.setCurrentTurn("Crazy Dave");
-        panel.setRollResult(5);
-        panel.setGuess("Not so Crazy Dave");
-        panel.setGuessResult("Nope!");
+
+        nextButton.addActionListener(e -> {
+            Board b = Board.getInstance();
+
+            Player humanPlayer = b.getHumanPlayer();
+
+            // is current human player finished
+            if (!humanPlayer.finished) {
+                JOptionPane.showMessageDialog(null, "Human player is not finished", "Human player is not finished", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+
+            // update current player
+            b.nextPlayer();
+            Player currentPlayer = b.getCurrentPlayer();
+
+            // roll the dice
+            int diceRoll = (int) (Math.random() * 6) + 1;
+
+            // calc targets
+            BoardCell currentCell = b.getCell(currentPlayer.getRow(), currentPlayer.getCol());
+            b.calcTargets(currentCell, diceRoll);
+
+            // update control panel
+            setCurrentTurn(currentPlayer.getName());
+            setRollResult(diceRoll);
+
+            // is new player human
+            if (currentPlayer.isHuman()) {
+                // flag unfinished
+                currentPlayer.finished = false;
+            } else {
+                ComputerPlayer c = (ComputerPlayer) currentPlayer;
+                // do accusation?
+                if (c.shouldAccuse()) {
+                    // TODO handle the accusation
+                    b.checkAccusation(b.getSolution());
+                }
+                
+                // do move
+                BoardCell target = c.selectTarget(diceRoll);
+                currentPlayer.move(target.getRow(), target.getCol());
+
+                // make suggestion?
+                if (target.isRoomCenter()) {
+                    b.handleSuggestion(currentPlayer, currentPlayer.createSuggestion(b.getRoom(target)));
+                }
+            }
+        });
 	}
 
     public void setGuess(String guess) {
@@ -114,4 +152,18 @@ public class GameControlPanel extends JPanel {
     public void setCurrentTurn(String currentTurn) {
         currentTurnField.setText(currentTurn);
     }
+	
+	// public static void main(String[] args) {
+	// 	GameControlPanel panel = new GameControlPanel();  // create the panel
+	// 	JFrame frame = new JFrame();  // create the frame 
+	// 	frame.setContentPane(panel); // put the panel in the frame
+	// 	frame.setSize(750, 180);  // size the frame
+	// 	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // allow it to close
+	// 	frame.setVisible(true); // make it visible
+
+    //     panel.setCurrentTurn("Crazy Dave");
+    //     panel.setRollResult(5);
+    //     panel.setGuess("Not so Crazy Dave");
+    //     panel.setGuessResult("Nope!");
+	// }
 }

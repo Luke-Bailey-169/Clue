@@ -67,19 +67,24 @@ public class BoardCell {
 	 * 
 	 * @param g The graphics objects to draw itself with
 	 */
-	public void draw(Graphics g, int x, int y, int width, int height) {
+	public void draw(Graphics g, int x, int y, int width, int height, Set<BoardCell> targets) {
+		boolean isTarget = targets != null && targets.contains(this);
+
 		// draw the cell
 		switch (initial) {
 			case ('W') -> g.setColor(new Color(254, 254, 3));	// Walkway - #FEFE03
 			case ('X') -> g.setColor(new Color(0, 0, 0));		// Unused - #000000
 			default -> {
 				// if im the room center, draw the room name
-				if (roomCenter) {
+				if (roomLabel) {
 					g.setColor(new Color(6, 6, 219));	// room name - #0606DB
 					String roomName = Board.getInstance().getRoom(initial).getName();
 					g.setFont(new Font("font", 1, 12));
 					
 					g.drawString(roomName, (x + (width / 2)) - (g.getFontMetrics().stringWidth(roomName) / 2), y);
+				} else if (isTarget) {
+					g.setColor(new Color(0, 0, 0, 50));
+					g.fillRect(x, y, width, height);
 				}
 
 				return;
@@ -90,6 +95,12 @@ public class BoardCell {
 		// draw the outline
 		g.setColor(Color.BLACK);
 		g.drawRect(x, y, width, height);
+
+
+		if (isTarget) {
+			g.setColor(new Color(0, 0, 0, 50));
+			g.fillRect(x, y, width, height);
+		}
 
 		// draw doors
 		int doorThickness = width / 10;
