@@ -112,6 +112,27 @@ public class ComputerPlayer extends Player {
 		
 		return target;
 	}
+	
+	public boolean shouldAccuse() {
+		// Set up initial counts
+		int numPlayers = 0;
+		int numWeapons = 0;
+		int numRooms = 0;
+		
+		// Count the type of each card
+		for (Card card : seenCards) {
+			if (card.getCardType() == CardType.PERSON) {
+				numPlayers++;
+			} else if (card.getCardType() == CardType.WEAPON) {
+				numWeapons++;
+			} else if (card.getCardType() == CardType.ROOM) {
+				numRooms++;
+			}
+		}
+		
+		// Check if player has seen enough cards, return true if computer player has seen enough cards to know what the solution is
+		return (numPlayers == 5 && numWeapons == 5 && numRooms == 8);
+	}
 
 	@Override
 	public boolean isHuman() { return false; }
