@@ -54,9 +54,8 @@ public class ClueGame extends JFrame {
 		JOptionPane.showMessageDialog(null, "You are Crazy Dave.\nCan you find the solution\nbefore the Computer players?", "Welcome to Clue", JOptionPane.INFORMATION_MESSAGE);
 
 
-		Board b = Board.getInstance();
 
-		Player humanPlayer = b.getHumanPlayer();
+		Player humanPlayer = board.getHumanPlayer();
 
 		// is current human player finished
 		if (!humanPlayer.finished) {
@@ -65,14 +64,14 @@ public class ClueGame extends JFrame {
 		}
 
 		// update current player
-		Player currentPlayer = b.getCurrentPlayer();
+		Player currentPlayer = board.getCurrentPlayer();
 
 		// roll the dice
 		int diceRoll = (int) (Math.random() * 6) + 1;
 
 		// calc targets
-		BoardCell currentCell = b.getCell(currentPlayer.getRow(), currentPlayer.getCol());
-		b.calcTargets(currentCell, diceRoll);
+		BoardCell currentCell = board.getCell(currentPlayer.getRow(), currentPlayer.getCol());
+		board.calcTargets(currentCell, diceRoll);
 
 		// update control panel
 		controlPanel.setCurrentTurn(currentPlayer.getName());
