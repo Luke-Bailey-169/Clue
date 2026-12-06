@@ -39,7 +39,7 @@ public class ClueGame extends JFrame {
 
 		
 		
-
+		// Add the sections to the frame
 		frame.add(boardPanel, "Center");
 		frame.add(cardsPanel, "East");
 		frame.add(controlPanel, "South");
@@ -77,7 +77,7 @@ public class ClueGame extends JFrame {
 		controlPanel.setCurrentTurn(currentPlayer.getName());
 		controlPanel.setRollResult(diceRoll);
 
-		Timer timer = new Timer(50, new ActionListener() {
+		Timer timer = new Timer(50, new ActionListener() { // Timer used to highlight target cells
             @Override public void actionPerformed(ActionEvent e) {
                 frame.revalidate();
 				frame.repaint();

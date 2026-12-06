@@ -95,7 +95,8 @@ public class BoardPanel extends JPanel {
                 board.getCell(row, col).draw(g, x, y, gridCellWidth, gridCellHeight, (board.getCurrentPlayer().isHuman() ? board.getTargets() : null));
             }
         }
-
+        
+        // Draw the players
         Map<String, Player> players = board.getPlayers();
         for (String p : players.keySet()) {
             players.get(p).draw(g, gridCellWidth, gridCellHeight);
