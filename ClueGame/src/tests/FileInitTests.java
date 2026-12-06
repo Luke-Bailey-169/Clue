@@ -126,7 +126,7 @@ public class FileInitTests {
 		assertEquals( room.getName(), "Cave" ) ;
 		assertTrue( cell.getSecretPassage() == 'H' );
 		
-		cell = board.getCell(17, 6);
+		cell = board.getCell(17, 5);
 		room = board.getRoom( cell ) ;
 		assertTrue( room != null );
 		assertEquals( room.getName(), "Fountain" ) ;

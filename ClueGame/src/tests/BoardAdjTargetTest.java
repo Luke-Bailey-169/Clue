@@ -45,11 +45,11 @@ public class BoardAdjTargetTest {
 		assertTrue(testList.contains(board.getCell(2, 20)));
 
 		// one more room, the fountain
-		testList = board.getAdjList(16, 6);
+		testList = board.getAdjList(17, 6);
 		assertEquals(3, testList.size());
 		assertTrue(testList.contains(board.getCell(16, 4)));
 		assertTrue(testList.contains(board.getCell(16, 8)));
-		assertTrue(testList.contains(board.getCell(22, 1)));
+		assertTrue(testList.contains(board.getCell(23, 1)));
 	}
 
 	// Ensure door locations include their rooms and also additional walkways
@@ -67,7 +67,7 @@ public class BoardAdjTargetTest {
 		assertTrue(testList.contains(board.getCell(15, 4)));
 		assertTrue(testList.contains(board.getCell(17, 4)));
 		assertTrue(testList.contains(board.getCell(16, 3)));
-		assertTrue(testList.contains(board.getCell(16, 6)));
+		assertTrue(testList.contains(board.getCell(17, 6)));
 	}
 
 	// Test a variety of walkway scenarios
@@ -217,7 +217,7 @@ public class BoardAdjTargetTest {
 		targets = board.getTargets();
 		assertEquals(10, targets.size());
 		assertTrue(targets.contains(board.getCell(17, 10)));
-		assertTrue(targets.contains(board.getCell(16, 6)));
+		assertTrue(targets.contains(board.getCell(17, 6)));
 		assertTrue(targets.contains(board.getCell(10, 9)));
 	}
 
