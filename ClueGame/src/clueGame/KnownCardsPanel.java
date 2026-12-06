@@ -107,7 +107,6 @@ public class KnownCardsPanel extends JPanel {
 			if (card.getCardType() == type) {
 				JTextField textField = new JTextField();
 				textField.setEditable(false);
-				textField.setBackground(player.getColor());
 				textField.setText(card.getCardName());
 				panel.add(textField);
 				

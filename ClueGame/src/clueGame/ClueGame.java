@@ -38,55 +38,20 @@ public class ClueGame extends JFrame {
 		
 
 		JPanel p0 = new JPanel();
-		p0.setLayout(new GridBagLayout());
-		GridBagConstraints c = new GridBagConstraints();
+		p0.setLayout(new GridLayout(2,0, 5, 5));
 
 		JPanel p1 = new JPanel();
-		c.fill = GridBagConstraints.HORIZONTAL;
-		c.ipady = 0;
-		c.weighty = 1;
-		c.gridwidth = 2;
-		c.gridx = 0;
-		c.gridy = 0;
-		p0.add(p1, c);
-
-
-		JPanel p2 = new JPanel();
-		c.fill = GridBagConstraints.HORIZONTAL;
-		c.ipady = 0;
-		c.weighty = 0;
-		c.gridwidth = 1;
-		c.gridx = 0;
-		c.gridy = 1;
-		p0.add(p2, c);
-
-
-		p1.setLayout(new GridBagLayout());
+		p1.setLayout(new GridLayout(0,2, 5, 5));
+		p0.add(p1);
 		
 		// board panel
-		c.ipadx = 50;
-		c.ipady = 1075;
-		c.gridx = 0;
-		c.gridy = 0;
-		c.weightx = 1;
-		p1.add(boardPanel, c);
+		p1.add(boardPanel);
 
 		// cards panel
-		c.ipadx = 100;
-		c.ipady = 400;
-		c.gridx = 1;
-		c.gridy = 0;
-		c.weightx = 0;
-		p1.add(cardsPanel, c);
+		p1.add(cardsPanel);
 
 		// control panel
-		p2.setLayout(new GridBagLayout());
-		c.ipadx = 775;
-		c.ipady = 0;
-		c.gridx = 0;
-		c.gridy = 0;
-		c.weightx = 0;
-		p2.add(controlPanel, c);
+		p0.add(controlPanel);
 		
 
 		frame.add(p0);
