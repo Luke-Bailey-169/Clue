@@ -12,10 +12,14 @@ import java.util.HashSet;
 import java.util.Map;
 
 import clueGame.Board;
+import clueGame.BoardCell;
+import clueGame.BoardPanel;
 import clueGame.Card;
 import clueGame.CardType;
+import clueGame.GameControlPanel;
 import clueGame.Solution;
 import clueGame.HumanPlayer;
+import clueGame.KnownCardsPanel;
 import clueGame.Player;
 
 public class GameSolutionTest {
@@ -24,6 +28,12 @@ public class GameSolutionTest {
 	private static Board board;
 
     private static Solution answer;
+    
+    // Here to make the tests run after changing other files made them error
+    private static BoardPanel bp;
+    private static GameControlPanel control;
+    private static KnownCardsPanel cards;
+    private static BoardCell cell;
 
     @BeforeAll
     public static void setUp() {
@@ -35,6 +45,12 @@ public class GameSolutionTest {
 		board.initialize();
 
         answer = board.getSolution();
+        
+        bp = new BoardPanel();
+        control = new GameControlPanel();
+        cards = new KnownCardsPanel(board);
+        cell = new BoardCell(1, 1, 'W', null, false, false, '\0');
+        board.setPanels(bp, control, cards);
 	}
 
 
@@ -177,7 +193,7 @@ public class GameSolutionTest {
     public void testSuggestionCannotDisprove() {
         Map<String, Player> players = board.getPlayers();
 
-        assertEquals(board.handleSuggestion(players.get("Crazy Dave"), answer), null);
+        assertEquals(board.handleSuggestion(players.get("Crazy Dave"), answer, cell), null);
     }
 
     // Suggestion only suggesting player can disprove should return null
@@ -194,7 +210,7 @@ public class GameSolutionTest {
             answer.getWeapon()
         );
 
-        assertEquals(board.handleSuggestion(player1, suggestion), null);
+        assertEquals(board.handleSuggestion(player1, suggestion, cell), null);
     }
 
     // Suggestion only human can disprove should return answer (i.e., card that disproves suggestion)
@@ -211,7 +227,7 @@ public class GameSolutionTest {
             answer.getWeapon()
         );
 
-        assertTrue(board.handleSuggestion(players.get("Potionseller"), suggestion).equals(new Card("p1 card", CardType.ROOM)));
+        assertTrue(board.handleSuggestion(players.get("Potionseller"), suggestion, cell).equals(new Card("p1 card", CardType.ROOM)));
     }
 
     // Suggestion that two players can disprove, answer player (based on starting with next player in list) returns answer
@@ -226,10 +242,10 @@ public class GameSolutionTest {
 
         Solution suggestion = new Solution(
             new Card("p1 card", CardType.ROOM),
-            new Card("p2 card", CardType.PERSON),
+            new Card("Traveler", CardType.PERSON),
             answer.getWeapon()
         );
 
-        assertTrue(board.handleSuggestion(players.get("Meganium"), suggestion).equals(new Card("p1 card", CardType.ROOM)));
+        assertTrue(board.handleSuggestion(players.get("Meganium"), suggestion, cell).equals(new Card("p1 card", CardType.ROOM)));
     }
 }

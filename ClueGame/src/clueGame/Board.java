@@ -494,7 +494,6 @@ public class Board {
 		suggestingPlayer.setPrevSuggestion(suggestion);
 		
 		players.get(suggestion.getPerson().getCardName()).move(room.getRow(), room.getCol());
-		boardPanel.repaint();
 		
 		for (String p : players.keySet()) {
 			if (!p.equals(suggestingPlayer.getName())) {
@@ -524,8 +523,8 @@ public class Board {
 	
 	public void setPanels(BoardPanel boardPanel, GameControlPanel control, KnownCardsPanel cards) {
 		this.boardPanel = boardPanel;
-		controlPanel = control;
-		cardsPanel = cards;
+		this.controlPanel = control;
+		this.cardsPanel = cards;
 	}
 
 
