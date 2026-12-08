@@ -15,14 +15,15 @@ public class HumanPlayer extends Player {
 	}
 	
 	public Solution createSuggestion(Room room) {
-		// Temporary method implementation, no actual behavior
+		// Create SuggestionDialog and get the result
+		SuggestionDialog popup = new SuggestionDialog(room);
+		popup.setVisible(true);
+		
+		if (popup.isSubmitted()) {
+			Board.getInstance().handleSuggestion(this, popup.getSuggestion(), room.getCenterCell());
+		}
+		
 		return null;
-	}
-	
-	@Override
-	public void updateSeen(Card seenCard) {
-		seenCards.add(seenCard);
-		// Update KnownCardsPanel
 	}
 
 	@Override

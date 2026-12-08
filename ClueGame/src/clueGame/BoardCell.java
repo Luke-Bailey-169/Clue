@@ -24,11 +24,13 @@ public class BoardCell {
 	private boolean isRoom = false;
 	private boolean isOccupied = false;
 
+	protected Board board;
+
 	/*
 	--------------------------------------------------
 					   Constructor
 	--------------------------------------------------
-	*/
+	 */
 
 	/**
 	 * Constructor that includes all inputs
@@ -37,21 +39,22 @@ public class BoardCell {
 		this.row = row;
 		this.col = col;
 		this.initial = initial;
-		
+
 		this.doorDirection = doorDirection;
 		this.roomLabel = roomLabel;
 		this.roomCenter = roomCenter;
 		this.secretPassage = secretPassage;
 
 		adjList = new HashSet<BoardCell>();
+		board = Board.getInstance();
 	}
-	
+
 
 	/*
 	--------------------------------------------------
 						Methods
 	--------------------------------------------------
-	*/
+	 */
 
 	/**
 	 * Adds a cell to this cell's adjacency list
@@ -68,27 +71,38 @@ public class BoardCell {
 	 * @param g The graphics objects to draw itself with
 	 */
 	public void draw(Graphics g, int x, int y, int width, int height, Set<BoardCell> targets) {
-		boolean isTarget = targets != null && targets.contains(this);
+		boolean isTarget = targets != null && (targets.contains(this) || targets.contains(board.getRoom(initial).getCenterCell()));
 
 		// draw the cell
 		switch (initial) {
-			case ('W') -> g.setColor(new Color(254, 254, 3));	// Walkway - #FEFE03
-			case ('X') -> g.setColor(new Color(0, 0, 0));		// Unused - #000000
-			default -> {
-				// if im the room center, draw the room name
-				if (roomLabel) {
-					g.setColor(new Color(6, 6, 219));	// room name - #0606DB
-					String roomName = Board.getInstance().getRoom(initial).getName();
-					g.setFont(new Font("font", 1, 12));
-					
-					g.drawString(roomName, (x + (width / 2)) - (g.getFontMetrics().stringWidth(roomName) / 2), y);
-				} else if (isTarget) {
-					g.setColor(new Color(0, 0, 0, 50));
-					g.fillRect(x, y, width, height);
-				}
+		case ('W') -> g.setColor(new Color(254, 254, 3));	// Walkway - #FEFE03
+		case ('X') -> g.setColor(new Color(0, 0, 0));		// Unused - #000000
+		default -> {
+			// if im the room label, draw the room name
+			if (roomLabel) {
+				g.setColor(new Color(6, 6, 219));	// room name - #0606DB
+				String roomName = board.getRoom(initial).getName();
+				g.setFont(new Font("font", 1, 12));
 
-				return;
+				g.drawString(roomName, (x + (width / 2)) - (g.getFontMetrics().stringWidth(roomName) / 2), y);
+			} else if (secretPassage != '\0') { // If it is a secret passage
+				// Fill color
+				g.setColor(Color.green);
+				g.fillRect(x, y, width, height);
+				
+				// Draw S
+				g.setFont(new Font("font", 1, 20));
+				g.setColor(new Color(6, 6, 219));
+				g.drawString("S", x + width / 4, y + (4 * height / 5));
 			}
+			
+			if (isTarget) {
+				g.setColor(new Color(0, 0, 0, 50));
+				g.fillRect(x, y, width, height);
+			}
+
+			return;
+		}
 		}
 		g.fillRect(x, y, width, height);
 
@@ -106,11 +120,11 @@ public class BoardCell {
 		int doorThickness = width / 10;
 		g.setColor(new Color(6, 6, 219));	// Door - #0606DB
 		switch (doorDirection) {
-			case DoorDirection.UP -> g.fillRect(x, y - doorThickness, width, doorThickness);
-			case DoorDirection.DOWN -> g.fillRect(x, y + height, width, doorThickness);
-			case DoorDirection.LEFT -> g.fillRect(x - doorThickness, y, doorThickness, height);
-			case DoorDirection.RIGHT -> g.fillRect(x + width, y, doorThickness, height);
-			default -> {}
+		case DoorDirection.UP -> g.fillRect(x, y - doorThickness, width, doorThickness);
+		case DoorDirection.DOWN -> g.fillRect(x, y + height, width, doorThickness);
+		case DoorDirection.LEFT -> g.fillRect(x - doorThickness, y, doorThickness, height);
+		case DoorDirection.RIGHT -> g.fillRect(x + width, y, doorThickness, height);
+		default -> {}
 		}
 	}
 
@@ -119,8 +133,8 @@ public class BoardCell {
 	--------------------------------------------------
 					Getters/Setters
 	--------------------------------------------------
-	*/
-	
+	 */
+
 	public int getRow() {
 		return row;
 	}

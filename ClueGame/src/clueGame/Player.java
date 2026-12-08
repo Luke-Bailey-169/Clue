@@ -11,15 +11,20 @@ import java.awt.Graphics;
  * Player
  */
 public abstract class Player {
-	public boolean finished = true;
+	public boolean finished;
 
 	protected String name;
 	protected Color color;
 	protected int row;
 	protected int col;
+	protected Board board;
+	
+	private boolean canStay;
 
 	private ArrayList<Card> hand;
 	protected ArrayList<Card> seenCards;
+	
+	private Solution prevSuggestion;
 
 	public Player(String name, Color color, int row, int col) {
 		this.name = name;
@@ -29,6 +34,9 @@ public abstract class Player {
 
 		this.hand = new ArrayList<Card>();
 		this.seenCards = new ArrayList<Card>();
+		this.canStay = false;
+		this.finished = false;
+		this.board = Board.getInstance();
 	}
 
 	/**
@@ -42,6 +50,9 @@ public abstract class Player {
 	}
 	
 	public void updateSeen(Card seenCard) {
+		if (seenCards.contains(seenCard)) {
+			return;
+		}
 		seenCards.add(seenCard);
 	}
 
@@ -71,12 +82,26 @@ public abstract class Player {
 		Board board = Board.getInstance();
 		Solution solution = createSuggestion(room);
 		
-		board.handleSuggestion(this, solution);
+		board.handleSuggestion(this, solution, room.getCenterCell());
 	}
 
 	public void draw(Graphics g, int width, int height) {
 		int x = (width + 1) * col;
 		int y = (height + 1) * row;
+		
+		// Set up array list of players so we can use their indices to displace them
+		ArrayList<Player> players = new ArrayList<>();
+		for (Player p : board.getPlayers().values()) {
+			players.add(p);
+		}
+		// Check if square is occupied
+		if (!this.isHuman()) {
+			for (int i = 0; i < players.indexOf(this); i++) {
+				if (players.get(i).getRow() == row && players.get(i).getCol() == col) {
+					x += width / 2;
+				}
+			}
+		}
 
 		g.setColor(color);
 		g.fillOval(x, y, width, height);
@@ -85,8 +110,16 @@ public abstract class Player {
 	}
 
 	public void move(int row, int col) {
+		// Update previous cell to now be unoccupied
+		BoardCell prevCell = board.getCell(this.row, this.col);
+		prevCell.setOccupied(false);
+		
 		this.row = row;
 		this.col = col;
+		
+		// Update new cell to be occupied
+		BoardCell newCell = board.getCell(row, col);
+		newCell.setOccupied(true);
 	}
 	
 	public abstract Solution createSuggestion(Room room);
@@ -97,6 +130,10 @@ public abstract class Player {
 	public Color getColor() { return color; }
 	public int getRow() { return row; }
 	public int getCol() { return col; }
+	public boolean getCanStay() { return canStay; }
+	public void setCanStay(boolean canStay) { this.canStay = canStay; }
+	public void setPrevSuggestion(Solution suggestion) { prevSuggestion = suggestion; }
+	public Solution getPrevSuggestion() { return prevSuggestion; }
 
 	public ArrayList<Card> getHand() { return hand; }
 	public ArrayList<Card> getSeen() { return seenCards; }

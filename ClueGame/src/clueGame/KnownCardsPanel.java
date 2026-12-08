@@ -199,19 +199,18 @@ public class KnownCardsPanel extends JPanel {
 		panel.updatePanels();
 
 		// // Commented code below is for testing with many seen cards
-		// int loopInt = 0;
-		// for (Card card : board.getDeck().values()) {
-		// 	if (card.equals(board.getSolution().getPerson()) || card.equals(board.getSolution().getRoom()) || card.equals(board.getSolution().getWeapon())) { // Prevents from adding solution cards to seen and causing issues when trying to find the player that holds them
-		// 		continue;
-		// 	}
-
-		// 	player.updateSeen(card);
-		// 	loopInt++;
-		// 	if (loopInt >= 10) {
-		// 		break;
-		// 	}
-		// }
-		// panel.updatePanels();
+//		 int loopInt = 0;
+//		 for (Card card : board.getDeck().values()) {
+//		 	if (card.equals(board.getSolution().getPerson()) || card.equals(board.getSolution().getRoom()) || card.equals(board.getSolution().getWeapon())) { // Prevents from adding solution cards to seen and causing issues when trying to find the player that holds them
+//		 		continue;
+//		 	}
+//		 	player.updateSeen(card);
+//		 	loopInt++;
+//		 	if (loopInt >= 10) {
+//		 		break;
+//		 	}
+//		 }
+//		 panel.updatePanels();
 	}
 
 }

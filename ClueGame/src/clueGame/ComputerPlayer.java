@@ -15,11 +15,17 @@ import java.util.Set;
 public class ComputerPlayer extends Player {
 	private static Board board;
 	private static Map<String, Card> deck;
+	
+	private boolean willAccuse;
+	private Solution prevSuggestion;
 
 	public ComputerPlayer(String name, Color color, int row, int col) {
 		super(name, color, row, col);
 		board = Board.getInstance();
 		deck = board.getDeck();
+		
+		willAccuse = false;
+		prevSuggestion = null;
 	}
 	
 	public Solution createSuggestion(Room room) {
@@ -113,27 +119,24 @@ public class ComputerPlayer extends Player {
 		return target;
 	}
 	
-	public boolean shouldAccuse() {
-		// Set up initial counts
-		int numPlayers = 0;
-		int numWeapons = 0;
-		int numRooms = 0;
-		
-		// Count the type of each card
-		for (Card card : seenCards) {
-			if (card.getCardType() == CardType.PERSON) {
-				numPlayers++;
-			} else if (card.getCardType() == CardType.WEAPON) {
-				numWeapons++;
-			} else if (card.getCardType() == CardType.ROOM) {
-				numRooms++;
-			}
+	public void notDisproven(Solution suggestion) {
+		prevSuggestion = suggestion;
+		if (!seenCards.contains(suggestion.getRoom())) {
+			willAccuse = true;
 		}
-		
-		// Check if player has seen enough cards, return true if computer player has seen enough cards to know what the solution is
-		return (numPlayers == 5 && numWeapons == 5 && numRooms == 8);
 	}
 
 	@Override
 	public boolean isHuman() { return false; }
+	
+	public void setWillAccuse(boolean shouldAccuse) {
+		willAccuse = shouldAccuse;
+	}
+	
+	public boolean shouldAccuse() {
+		return willAccuse;
+	}
+	
+	
+	
 }

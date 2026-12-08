@@ -38,6 +38,10 @@ public class Board {
 	
 	private Player currentPlayer;
 	private Player[] pArray;
+	
+	private BoardPanel boardPanel;
+	private GameControlPanel controlPanel;
+	private KnownCardsPanel cardsPanel;
 
 	/*
 	 * variable and methods used for singleton pattern
@@ -484,20 +488,44 @@ public class Board {
 	 * @param suggestion The suggestion being made
 	 * @return The first card that that disputed the suggestion. If suggestion cannot be disputed, returns null
 	 */
-	public Card handleSuggestion(Player suggestingPlayer, Solution suggestion) {
+	public Card handleSuggestion(Player suggestingPlayer, Solution suggestion, BoardCell room) {
+		controlPanel.setGuess(suggestion.getPerson().getCardName().toString() + ", " + suggestion.getWeapon().getCardName().toString() + ", " + suggestion.getRoom().getCardName().toString(), suggestingPlayer.getColor());
+		
+		suggestingPlayer.setPrevSuggestion(suggestion);
+		
+		players.get(suggestion.getPerson().getCardName()).move(room.getRow(), room.getCol());
+		boardPanel.repaint();
+		
 		for (String p : players.keySet()) {
 			if (!p.equals(suggestingPlayer.getName())) {
 				Card disputeCard = players.get(p).disproveSuggestion(suggestion);
 
 				if (disputeCard != null) {
 					suggestingPlayer.updateSeen(disputeCard);
+					
+					if (suggestingPlayer.isHuman()) {
+						controlPanel.setGuessResult(disputeCard.getCardName(), players.get(p).getColor());
+						cardsPanel.updatePanels();
+					} else {
+						controlPanel.setGuessResult("Suggestion disproven!", players.get(p).getColor());
+					}
 
 					return disputeCard;
+				} else {
+					controlPanel.setGuessResult("No new clue", null);
 				}
 			}
 		}
+		
+
 
 		return null;
+	}
+	
+	public void setPanels(BoardPanel boardPanel, GameControlPanel control, KnownCardsPanel cards) {
+		this.boardPanel = boardPanel;
+		controlPanel = control;
+		cardsPanel = cards;
 	}
 
 

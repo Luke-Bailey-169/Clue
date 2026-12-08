@@ -43,6 +43,7 @@ public class ClueGame extends JFrame {
 		frame.add(boardPanel, "Center");
 		frame.add(cardsPanel, "East");
 		frame.add(controlPanel, "South");
+		board.setPanels(boardPanel, controlPanel, cardsPanel);
 
 		frame.repaint();
 
@@ -58,10 +59,10 @@ public class ClueGame extends JFrame {
 		Player humanPlayer = board.getHumanPlayer();
 
 		// is current human player finished
-		if (!humanPlayer.finished) {
-			JOptionPane.showMessageDialog(null, "Human player is not finished", "Human player is not finished", JOptionPane.INFORMATION_MESSAGE);
-			return;
-		}
+//		if (!humanPlayer.finished) {
+//			JOptionPane.showMessageDialog(null, "Human player is not finished", "Human player is not finished", JOptionPane.INFORMATION_MESSAGE);
+//			return;
+//		}
 
 		// update current player
 		Player currentPlayer = board.getCurrentPlayer();
@@ -74,7 +75,7 @@ public class ClueGame extends JFrame {
 		board.calcTargets(currentCell, diceRoll);
 
 		// update control panel
-		controlPanel.setCurrentTurn(currentPlayer.getName());
+		controlPanel.setCurrentTurn(currentPlayer.getName(), currentPlayer.getColor());
 		controlPanel.setRollResult(diceRoll);
 
 		Timer timer = new Timer(50, new ActionListener() { // Timer used to highlight target cells

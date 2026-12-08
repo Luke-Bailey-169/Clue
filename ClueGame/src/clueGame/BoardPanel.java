@@ -40,6 +40,10 @@ public class BoardPanel extends JPanel {
                 // flow chart stuff
                 Player currentPlayer = board.getCurrentPlayer();
                 
+                if (currentPlayer.finished) {
+                	return;
+                }
+                
                 // is it a human player's turn?
                 if (!currentPlayer.isHuman()) {
                     return;
@@ -47,13 +51,17 @@ public class BoardPanel extends JPanel {
 
                 // clicked on target?
                 BoardCell clickedOn = board.getCell(clickRow, clickCol);
+                if (clickedOn.isRoom()) {
+                	clickedOn = board.getRoom(clickedOn.getInitial()).getCenterCell();
+                }
                 if (board.getTargets().contains(clickedOn)) {
                     // move player
-                    currentPlayer.move(clickRow, clickCol);
+                    currentPlayer.move(clickedOn.getRow(), clickedOn.getCol());
 
                     // in roon?
                     if (clickedOn.isRoomCenter()) {
                         // TODO handle suggestion
+                    	currentPlayer.createSuggestion(board.getRoom(clickedOn.getInitial()));
 
 
                         // TODO update result

@@ -110,7 +110,7 @@ public class GameControlPanel extends JPanel {
             b.calcTargets(currentCell, diceRoll);
 
             // update control panel
-            setCurrentTurn(currentPlayer.getName());
+            setCurrentTurn(currentPlayer.getName(), currentPlayer.getColor());
             setRollResult(diceRoll);
 
             // is new player human
@@ -121,8 +121,7 @@ public class GameControlPanel extends JPanel {
                 ComputerPlayer c = (ComputerPlayer) currentPlayer;
                 // do accusation?
                 if (c.shouldAccuse()) {
-                    // TODO handle the accusation
-                    b.checkAccusation(b.getSolution());
+                    b.checkAccusation(c.getPrevSuggestion());
                 }
                 
                 // do move
@@ -131,25 +130,62 @@ public class GameControlPanel extends JPanel {
 
                 // make suggestion?
                 if (target.isRoomCenter()) {
-                    b.handleSuggestion(currentPlayer, currentPlayer.createSuggestion(b.getRoom(target)));
+                    Card disputeCard = b.handleSuggestion(currentPlayer, currentPlayer.createSuggestion(b.getRoom(target)), target);
+                    if (disputeCard == null && !c.getSeen().contains(b.getDeck().get(b.getRoom(b.getCell(c.getRow(), c.getCol())).getName()))) {
+                    	c.setWillAccuse(true);
+                    }
                 }
             }
         });
+        
+        accuseButton.addActionListener(e -> {
+        	Board b = Board.getInstance();
+        	
+        	System.out.println(b.getSolution().getPerson().getCardName().toString());
+        	System.out.println(b.getSolution().getRoom().getCardName().toString());
+        	System.out.println(b.getSolution().getWeapon().getCardName().toString());
+        	
+        	Player human = b.getHumanPlayer();
+        	
+        	// If human player is finished, then it's either not their turn or they moved already
+        	if (human.finished) {
+        		JOptionPane.showMessageDialog(null, "Cannot make an accusation right now", "Bad Accusation", JOptionPane.INFORMATION_MESSAGE);
+        		return;
+        	}
+        	
+        	SuggestionDialog accusationPanel = new SuggestionDialog(null);
+        	accusationPanel.setVisible(true);
+        	
+        	if (accusationPanel.isSubmitted()) {
+        		Solution accusation = accusationPanel.getSuggestion();
+        		
+        		if (b.checkAccusation(accusation)) {
+        			JOptionPane.showMessageDialog(null, "Congrats! You Win!");
+        		} else {
+        			JOptionPane.showMessageDialog(null, "Incorrect. You lose");
+        		}
+        		
+        		System.exit(0);
+        	}
+        });
 	}
 
-    public void setGuess(String guess) {
+    public void setGuess(String guess, Color color) {
+    	guessField.setBackground(color);
         guessField.setText(guess);
     }
 
-    public void setGuessResult(String guessResult) {
-        guessResultField.setText(guessResult);
+    public void setGuessResult(String guessResult, Color backgroundColor) {
+    	guessResultField.setBackground(backgroundColor);
+    	guessResultField.setText(guessResult);
     }
 
     public void setRollResult(int roll) {
         rollResultField.setText(Integer.toString(roll));
     }
 
-    public void setCurrentTurn(String currentTurn) {
+    public void setCurrentTurn(String currentTurn, Color color) {
+    	currentTurnField.setBackground(color);
         currentTurnField.setText(currentTurn);
     }
 	
