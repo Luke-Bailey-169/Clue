@@ -121,7 +121,14 @@ public class GameControlPanel extends JPanel {
                 ComputerPlayer c = (ComputerPlayer) currentPlayer;
                 // do accusation?
                 if (c.shouldAccuse()) {
-                    b.checkAccusation(c.getPrevSuggestion());
+                	String wName = b.getSolution().getWeapon().getCardName();
+            		String rName = b.getSolution().getRoom().getCardName();
+            		String pName = b.getSolution().getPerson().getCardName();
+                    boolean correct = b.checkAccusation(c.getPrevSuggestion());
+                    if (correct) {
+                    	JOptionPane.showMessageDialog(null, "A computer player got the solution. You lose!\n The solution was: " + pName + " in the " + rName + " with the " + wName);
+                    }
+                    System.exit(0);
                 }
                 
                 // do move
@@ -141,10 +148,6 @@ public class GameControlPanel extends JPanel {
         accuseButton.addActionListener(e -> {
         	Board b = Board.getInstance();
         	
-        	System.out.println(b.getSolution().getPerson().getCardName().toString());
-        	System.out.println(b.getSolution().getRoom().getCardName().toString());
-        	System.out.println(b.getSolution().getWeapon().getCardName().toString());
-        	
         	Player human = b.getHumanPlayer();
         	
         	// If human player is finished, then it's either not their turn or they moved already
@@ -158,11 +161,14 @@ public class GameControlPanel extends JPanel {
         	
         	if (accusationPanel.isSubmitted()) {
         		Solution accusation = accusationPanel.getSuggestion();
+        		String wName = b.getSolution().getWeapon().getCardName();
+        		String rName = b.getSolution().getRoom().getCardName();
+        		String pName = b.getSolution().getPerson().getCardName();
         		
         		if (b.checkAccusation(accusation)) {
-        			JOptionPane.showMessageDialog(null, "Congrats! You Win!");
+        			JOptionPane.showMessageDialog(null, "Congrats! You Win!\n The solution was: " + pName + " in the " + rName + " with the " + wName);
         		} else {
-        			JOptionPane.showMessageDialog(null, "Incorrect. You lose");
+        			JOptionPane.showMessageDialog(null, "Incorrect. You lose\n The solution was: " + pName + " in the " + rName + " with the " + wName);
         		}
         		
         		System.exit(0);

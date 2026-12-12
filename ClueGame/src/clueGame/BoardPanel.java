@@ -24,7 +24,6 @@ public class BoardPanel extends JPanel {
         this.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                System.out.println("Clicked at " + e.getX() + ", " + e.getY());
 
                 // get the size of the panel
                 int width = getWidth() - 25;
