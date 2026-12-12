@@ -229,26 +229,13 @@ public class Board {
 				// then set the appropriate variables.
 				if (cellString.length() == 2) {
 					switch (cellString.charAt(1)) {
-					case '^':	// up door
-						doorDirection = DoorDirection.UP;
-						break;
-					case '>':	// right door
-						doorDirection = DoorDirection.RIGHT;
-						break;
-					case 'v':	// down door
-						doorDirection = DoorDirection.DOWN;
-						break;
-					case '<':	// left door
-						doorDirection = DoorDirection.LEFT;
-						break;
-					case '*':	// room center
-						roomCenter = true;
-						break;
-					case '#':	// room label
-						roomLabel = true;
-						break;
-					default:	// secret passage
-						secretPassage = cellString.charAt(1);
+					case '^' -> { doorDirection = DoorDirection.UP; }
+					case '>' -> { doorDirection = DoorDirection.RIGHT; }
+					case 'v' -> { doorDirection = DoorDirection.DOWN; }
+					case '<' -> { doorDirection = DoorDirection.LEFT; }
+					case '*' -> { roomCenter = true; }
+					case '#' -> { roomLabel = true; }
+					default -> { secretPassage = cellString.charAt(1); }
 					}
 				}
 
@@ -341,20 +328,11 @@ public class Board {
 					Room adjRoom = null;
 
 					switch (cell.getDoorDirection()) {
-					case DoorDirection.LEFT:
-						adjRoom = getRoom(getCell(row, col - 1));
-						break;
-					case DoorDirection.RIGHT:
-						adjRoom = getRoom(getCell(row, col + 1));
-						break;
-					case DoorDirection.UP:
-						adjRoom = getRoom(getCell(row - 1, col));
-						break;
-					case DoorDirection.DOWN:
-						adjRoom = getRoom(getCell(row + 1, col));
-						break;
-					case DoorDirection.NONE:
-						break;
+					case DoorDirection.LEFT -> { adjRoom = getRoom(getCell(row, col - 1)); }
+					case DoorDirection.RIGHT -> { adjRoom = getRoom(getCell(row, col + 1)); }
+					case DoorDirection.UP -> { adjRoom = getRoom(getCell(row - 1, col)); }
+					case DoorDirection.DOWN -> { adjRoom = getRoom(getCell(row + 1, col)); }
+					case DoorDirection.NONE -> {}
 					}
 
 					BoardCell target = adjRoom.getCenterCell();
@@ -386,26 +364,26 @@ public class Board {
 
 		// create the solution
 
-		int r;
+		int r  = (int) (Math.random() * shuffled.size());
 
 		// get the solution room
-		do {
+		while (deck.get(shuffled.get(r)).getCardType() != CardType.ROOM) {
 			r = (int) (Math.random() * shuffled.size());
-		} while (deck.get(shuffled.get(r)).getCardType() != CardType.ROOM);
+		}
 		Card room = deck.get(shuffled.get(r));
 		shuffled.remove(r);
 		
 		// get the solution person
-		do {
+		while (deck.get(shuffled.get(r)).getCardType() != CardType.PERSON) {
 			r = (int) (Math.random() * shuffled.size());
-		} while (deck.get(shuffled.get(r)).getCardType() != CardType.PERSON);
+		}
 		Card person = deck.get(shuffled.get(r));
 		shuffled.remove(r);
 
 		// get the solution weapon
-		do {
+		while (deck.get(shuffled.get(r)).getCardType() != CardType.WEAPON) {
 			r = (int) (Math.random() * shuffled.size());
-		} while (deck.get(shuffled.get(r)).getCardType() != CardType.WEAPON);
+		}
 		Card weapon = deck.get(shuffled.get(r));
 		shuffled.remove(r);
 
