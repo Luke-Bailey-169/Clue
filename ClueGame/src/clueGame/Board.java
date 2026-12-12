@@ -372,6 +372,7 @@ public class Board {
 		}
 		Card room = deck.get(shuffled.get(r));
 		shuffled.remove(r);
+		r  = (int) (Math.random() * shuffled.size());
 		
 		// get the solution person
 		while (deck.get(shuffled.get(r)).getCardType() != CardType.PERSON) {
@@ -379,6 +380,7 @@ public class Board {
 		}
 		Card person = deck.get(shuffled.get(r));
 		shuffled.remove(r);
+		r  = (int) (Math.random() * shuffled.size());
 
 		// get the solution weapon
 		while (deck.get(shuffled.get(r)).getCardType() != CardType.WEAPON) {
