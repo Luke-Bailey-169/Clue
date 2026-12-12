@@ -452,6 +452,10 @@ public class Board {
 			targets.add(currentCell);
 			return;
 		}
+		if (currentPlayer.getCanStay()) {
+			targets.add(getCell(currentPlayer.getRow(), currentPlayer.getCol()));
+			currentPlayer.setCanStay(false);
+		}
 
 		visited.add(currentCell);  // add the current cell to visited
 		
@@ -494,6 +498,7 @@ public class Board {
 		suggestingPlayer.setPrevSuggestion(suggestion);
 		
 		players.get(suggestion.getPerson().getCardName()).move(room.getRow(), room.getCol());
+		players.get(suggestion.getPerson().getCardName()).setCanStay(true);
 		
 		for (String p : players.keySet()) {
 			if (!p.equals(suggestingPlayer.getName())) {

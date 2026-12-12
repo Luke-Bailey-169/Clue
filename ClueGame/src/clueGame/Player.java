@@ -19,7 +19,7 @@ public abstract class Player {
 	protected int col;
 	protected Board board;
 	
-	private boolean canStay;
+	protected boolean canStay;
 
 	private ArrayList<Card> hand;
 	protected ArrayList<Card> seenCards;
