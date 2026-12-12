@@ -266,7 +266,7 @@ public class Board {
 
 
 				// proccess adjacent cells for walkways
-				if (cell.getInitial() == 'W') {
+				if (cell.isWalkway()) {
 					BoardCell adj = null;
 					// up
 					if ((row - 1) >= 0) {
@@ -335,10 +335,10 @@ public class Board {
 					case DoorDirection.NONE -> {}
 					}
 
-					BoardCell target = adjRoom.getCenterCell();
+					BoardCell centerCell = adjRoom.getCenterCell();
 
-					cell.addAdj(target);
-					target.addAdj(cell);
+					cell.addAdj(centerCell);
+					centerCell.addAdj(cell);
 				}
 
 				// proccess secret passages

@@ -171,6 +171,10 @@ public class BoardCell {
 		return (doorDirection != DoorDirection.NONE);
 	}
 
+	public boolean isWalkway() {
+		return (initial == 'W');
+	}
+
 	// Sets the boolean that tracks if this cell is part of a room
 	public void setIsRoom(boolean room) {
 		isRoom = room;
